@@ -21,6 +21,14 @@ Ctrl² (say "Ctrl squared") is a small Windows helper that starts a voice call w
 > [!NOTE]
 > This is an unofficial tool. It is not made, supported or endorsed by Anthropic. Claude is a trademark of Anthropic. Ctrl² works by pressing buttons in the Claude app for you, so check that this fits the terms you use Claude under.
 
+## For the impatient
+
+I'm fairly sure the Claude app will do this by itself one day. Maybe in a few months, maybe next Tuesday. Ctrl² is for those of us who can't wait that long.
+
+When that day comes, this project will retire happily, having lived a short but meaningful life.
+
+**Dear Anthropic:** please don't sue me. I'm one person with a Ctrl key, and I only did this because I like talking to Claude too much. If something here bothers you, [open an issue](https://github.com/AmineAbisourour/ctrl-squared/issues) and we'll sort it out. If you'd rather just build it in, even better. I'll be the first to uninstall this.
+
 ## What it does
 
 | Keys | Action |

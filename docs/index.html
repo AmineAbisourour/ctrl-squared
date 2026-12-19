@@ -54,7 +54,9 @@
   dt { font-weight: 600; } dd { margin: 0; }
   .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
   .three p { color: var(--soft); }
-  footer { color: var(--soft); font-size: 15px; padding-block: 32px; }
+  .letter > * { max-width: 680px; }
+  .letter p { font-size: 19px; }
+  footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; padding-block: 32px; }
   @media (max-width: 860px) { .split, .three { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
   @media (max-width: 520px) { h1 { margin-top: 32px; } dl div { grid-template-columns: 1fr; } nav { gap: 16px; } .bar { font-size: 14px; gap: 8px; padding: 0 12px; } .bar .name { margin-left: 4px; } }
   @media (prefers-reduced-motion: reduce) { .key { transition: none; } }
@@ -124,6 +126,11 @@
     <li>Double-tap Left Ctrl and start talking.</li>
   </ol>
   <p>It has only been used on one Windows 11 PC so far. If something doesn't work on yours, please <a href="https://github.com/AmineAbisourour/ctrl-squared/issues">open an issue</a>.</p>
+</section>
+<section class="letter">
+  <h2>Dear Anthropic, please don't sue me</h2>
+  <p>I'm fairly sure the Claude app will do this by itself one day. Maybe in a few months, maybe next Tuesday. Ctrl² is for the impatient ones who can't wait that long.</p>
+  <p>I'm one person with a Ctrl key, and I only did this because I like talking to Claude too much. If something here bothers you, <a href="https://github.com/AmineAbisourour/ctrl-squared/issues">open an issue</a> and we'll sort it out. If you'd rather just build it in, even better. I'll be the first to uninstall this.</p>
 </section>
 </main>
 <footer>
