@@ -1,0 +1,13 @@
+# Built by build.ps1
+CtrlSquared.exe
+app.ico
+
+# Local working notes and settings
+HANDOFF.md
+.claude/settings.local.json
+
+# Editors
+.vs/
+.vscode/
+.idea/
+*.user

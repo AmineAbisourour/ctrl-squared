@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ctrl²: tap Ctrl twice to talk to Claude</title>
+<meta name="description" content="A small, free Windows helper that starts a voice call with Claude from any program. Unofficial and open source.">
+<meta property="og:title" content="Ctrl²">
+<meta property="og:description" content="Tap Ctrl twice to talk to Claude, from any Windows program.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amineabisourour.github.io/ctrl-squared/">
+<meta property="og:image" content="https://amineabisourour.github.io/ctrl-squared/images/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.png">
+<link rel="canonical" href="https://amineabisourour.github.io/ctrl-squared/">
+<style>
+  :root { color-scheme: light dark; --bg: #e4e4e2; --band: #f4f4f2; --ink: #1c1c1c; --soft: #555; --line: #c9c9c6; --blue: #2a66c4; --button: #1f1f1f; --on-button: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161616; --band: #1f1f1f; --ink: #f0f0f0; --soft: #ababab; --line: #3a3a3a; --blue: #6aabf1; --button: #f0f0f0; --on-button: #1c1c1c; } }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  header, section, footer { padding: 24px max(5vw, 16px); }
+  header > *, section > *, footer > * { max-width: 1080px; margin-inline: auto; }
+  a { color: var(--blue); }
+  nav { display: flex; align-items: center; gap: 24px; }
+  nav a { color: inherit; text-decoration: none; padding: 10px 0; }
+  nav a:hover { text-decoration: underline; }
+  nav .home { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 20px; margin-right: auto; }
+  h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; letter-spacing: -.02em; font-weight: 650; margin: 56px auto 16px; text-align: center; max-width: 14em; text-wrap: balance; }
+  h2 { font-size: 30px; line-height: 1.15; margin: 0 auto 24px; }
+  h3 { margin: 0 0 4px; font-size: 18px; }
+  p { margin-block: 0 12px; }
+  .lead { text-align: center; color: var(--soft); font-size: 19px; max-width: 36em; }
+  .demo { display: grid; justify-items: center; gap: 28px; padding: 36px 0 20px; }
+  .keys { display: flex; gap: 18px; background: none; border: 0; padding: 0; cursor: pointer; color: #f0f0f0; font: inherit; border-radius: 26px; }
+  .key { width: clamp(124px, 25vw, 190px); aspect-ratio: 1.15; border-radius: 24px; background: #262626; border: 2px solid #5e5e5e; padding: 8px 12px 22px; transition: transform .08s; }
+  .key span { display: flex; height: 100%; padding: 12px 16px; border-radius: 16px; background: #424242; font-size: clamp(18px, 3vw, 25px); }
+  .key.down { transform: translateY(7px); }
+  .bar { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 18px; border-radius: 14px; background: #303030; border: 1px solid #4a4a4a; color: #f0f0f0; font-size: 16px; white-space: nowrap; }
+  .bar.off { visibility: hidden; }
+  .bar svg { width: 22px; height: 22px; flex: none; }
+  .bar .name { margin-left: 20px; }
+  .bar i { width: 15px; height: 15px; border-radius: 4px; background: #f0f0f0; margin-left: 6px; }
+  .hint { color: var(--soft); text-align: center; min-height: 1.6em; margin-block: 0; }
+  .go { text-align: center; padding-bottom: 40px; }
+  .button { display: inline-block; background: var(--button); color: var(--on-button); text-decoration: none; padding: 13px 24px; border-radius: 12px; font-weight: 600; }
+  .go small { display: block; color: var(--soft); margin-top: 12px; font-size: 14px; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  section { padding-block: 64px; }
+  .band { background: var(--band); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 56px; align-items: center; }
+  .split img { width: 100%; height: auto; display: block; border-radius: 8px; }
+  dl { margin: 0; }
+  dl div { display: grid; grid-template-columns: 12em 1fr; gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+  dt { font-weight: 600; } dd { margin: 0; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .three p { color: var(--soft); }
+  footer { color: var(--soft); font-size: 15px; padding-block: 32px; }
+  @media (max-width: 860px) { .split, .three { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (max-width: 520px) { h1 { margin-top: 32px; } dl div { grid-template-columns: 1fr; } nav { gap: 16px; } .bar { font-size: 14px; gap: 8px; padding: 0 12px; } .bar .name { margin-left: 4px; } }
+  @media (prefers-reduced-motion: reduce) { .key { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a class="home" href="./"><img src="images/icon.png" width="32" height="32" alt="">Ctrl²</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/AmineAbisourour/ctrl-squared">GitHub</a>
+  </nav>
+  <h1>Tap Ctrl twice to talk to Claude</h1>
+  <p class="lead">A small Windows helper that starts a voice call from any program, and keeps you in the program you're in.</p>
+  <div class="demo">
+    <button class="keys" id="keys" aria-label="Try the double tap">
+      <div class="key"><span>Ctrl</span></div>
+      <div class="key"><span>Ctrl</span></div>
+    </button>
+    <div class="bar" id="bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h.01M7 9.5v5M11 5v14M15 8v8M19 10.5v3"/></svg>
+      <span id="status">Listening to you</span>
+      <span class="name">My session</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg>
+      <i></i><span>End call</span>
+    </div>
+    <p class="hint" id="hint" aria-live="polite">Try it here: double-tap Left Ctrl, or click the keys. No call is made.</p>
+  </div>
+  <div class="go">
+    <a class="button" href="https://github.com/AmineAbisourour/ctrl-squared/releases/latest">Download for Windows</a>
+    <small>Free and open source. Windows 10 or 11, with the Claude desktop app.</small>
+  </div>
+</header>
+<main>
+<section class="band">
+  <div class="split">
+    <div>
+      <h2>Five things to remember</h2>
+      <dl>
+        <div><dt>Ctrl, Ctrl</dt><dd>Call your latest Claude Code session</dd></div>
+        <div><dt>Shift + Ctrl, Ctrl</dt><dd>Choose a session from a searchable list</dd></div>
+        <div><dt>Ctrl + M</dt><dd>Mute or unmute</dd></div>
+        <div><dt>Hold Ctrl</dt><dd>Talk, with push to talk turned on</dd></div>
+        <div><dt>Ctrl, Ctrl again</dt><dd>Hang up</dd></div>
+      </dl>
+      <p>Ctrl is the left one, and you can change the keys in the control panel.</p>
+    </div>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="images/panel-dark.png">
+      <img src="images/panel-light.png" width="606" height="985" alt="The control panel, with settings for shortcuts, calls and the system" loading="lazy">
+    </picture>
+  </div>
+</section>
+<section>
+  <h2>Made to stay out of your way</h2>
+  <div class="three">
+    <div><h3>You keep your place</h3><p>Claude stays behind your work. Only a slim call bar appears on top, and you can drag it anywhere.</p></div>
+    <div><h3>Your keys stay yours</h3><p>Key presses are compared in memory, never stored or sent. Ctrl² makes no network requests of its own.</p></div>
+    <div><h3>Nothing extra to install</h3><p>One small file. The source builds with the compiler that comes with Windows, so you can check it and make your own.</p></div>
+  </div>
+</section>
+<section class="band" id="install">
+  <h2>Install</h2>
+  <ol>
+    <li>Check that the Claude desktop app is signed in, set to English, and offers voice calls in Claude Code sessions.</li>
+    <li>Download <code>CtrlSquared.exe</code> from the <a href="https://github.com/AmineAbisourour/ctrl-squared/releases/latest">latest release</a> and open it. Windows may warn about it, because it isn't signed.</li>
+    <li>Double-tap Left Ctrl and start talking.</li>
+  </ol>
+  <p>It has only been used on one Windows 11 PC so far. If something doesn't work on yours, please <a href="https://github.com/AmineAbisourour/ctrl-squared/issues">open an issue</a>.</p>
+</section>
+</main>
+<footer>
+  <p>Ctrl² is an unofficial tool, not made, supported or endorsed by Anthropic. Claude is a trademark of Anthropic. Ctrl² presses buttons in the Claude app for you, so check that this fits the terms you use Claude under.</p>
+  <p><a href="https://github.com/AmineAbisourour/ctrl-squared">Source code</a>, under the MIT license</p>
+</footer>
+<script>
+{
+  const keys = document.getElementById('keys'), bar = document.getElementById('bar'), hint = document.getElementById('hint');
+  const caps = keys.querySelectorAll('.key');
+  let on = true, last = 0, clean = false;
+  const press = (i, ms) => { caps[i].classList.add('down'); setTimeout(() => caps[i].classList.remove('down'), ms); };
+  const toggle = () => {
+    on = !on;
+    bar.classList.toggle('off', !on);
+    hint.textContent = on ? 'That starts a call. Do it again to hang up.' : 'That hangs up. Do it again to call.';
+  };
+  keys.addEventListener('click', () => { press(0, 120); setTimeout(() => { press(1, 120); toggle(); }, 200); });
+  addEventListener('keydown', e => { if (e.code !== 'ControlLeft') { clean = false; last = 0; } else if (!e.repeat) clean = true; });
+  addEventListener('keyup', e => {
+    if (e.code !== 'ControlLeft' || !clean) return;
+    const second = e.timeStamp - last < 400;
+    press(second ? 1 : 0, 120);
+    last = second ? 0 : e.timeStamp;
+    if (second) toggle();
+  });
+}
+</script>
+</body>
+</html>

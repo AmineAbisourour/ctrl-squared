@@ -1,0 +1,50 @@
+name: Bug report
+description: Something doesn't work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: front
+    attributes:
+      label: Which program was in front?
+      placeholder: Chrome, Word, Task Manager...
+  - type: input
+    id: version
+    attributes:
+      label: Ctrl² version
+      description: Shown at the top right of the control panel
+    validations:
+      required: true
+  - type: input
+    id: claude
+    attributes:
+      label: Claude app version
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 25H2
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Is Claude set to English?
+      description: Ctrl² finds Claude's buttons by their English names
+      options: ["Yes", "No"]
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: End of the log
+      description: The last lines of %LOCALAPPDATA%\Programs\CtrlSquared\log.txt. It holds no speech, session titles or keys.
+      render: text
